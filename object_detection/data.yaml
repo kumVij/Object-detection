@@ -1,0 +1,5 @@
+train: D:/PES_SEM_2/DLTP/object_detection/object_detection/images/train
+val: D:/PES_SEM_2/DLTP/object_detection/object_detection/images/train
+
+nc: 8
+names: ['auto', 'bus', 'car', 'lcv', 'motorcycle', 'multiaxle', 'tractor', 'truck']

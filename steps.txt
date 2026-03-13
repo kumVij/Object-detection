@@ -1,0 +1,38 @@
+ Install Ultralytics YOLO
+
+pip install ultralytics
+
+🗂 2. Train the YOLOv8 Model
+Train the model using your custom dataset:
+
+yolo detect train data=data.yaml model=yolov8n.pt epochs=50 imgsz=640
+
+
+🖼 3. Predict on New Images
+
+yolo detect predict model=runs/detect/train10/weights/best.pt source=new_images/ show=True project=final_output name=results
+
+
+
+
+📉 4. Lower Confidence Threshold (Optional)
+
+yolo detect predict model=runs/detect/train10/weights/best.pt source=new_images/ conf=0.1 show=True
+Use this if predictions are missing due to low confidence scores.
+
+🎥 5. Predict on a Video File
+
+yolo detect predict model=runs/detect/train10/weights/best.pt source=input_video/traffic.mp4 show=True project=final_output name=video_results
+This saves the predicted video to:
+
+
+final_output/video_results/traffic.mp4
+📷 6. Predict Using Webcam
+
+yolo detect predict model=runs/detect/train10/weights/best.pt source=0 show=True project=final_output name=webcam_results
+source=0 → uses your default webcam
+
+📁 7. Force Overwrite of Output Folder
+
+yolo detect predict model=... source=... exist_ok=True
+This prevents YOLO from auto-creating results2/, results3/, etc.
